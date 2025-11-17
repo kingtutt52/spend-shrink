@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>spend-shrink</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+</head>
+<body>
+
+<header>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6c8aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+  </svg>
+  <div>
+    <h1>spend-shrink</h1>
+    <div class="subtitle">where is your money actually going</div>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- sidebar -->
+  <aside class="sidebar">
+    <h3>Import</h3>
+    <div class="upload-area" id="upload-area" onclick="document.getElementById('file-input').click()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6c8aff" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      <p>Drop a CSV or click to browse</p>
+      <p style="font-size:11px; margin-top:4px;">Chase · BofA · Mint · Generic</p>
+      <input type="file" id="file-input" accept=".csv" style="display:none" />
+    </div>
+    <div id="upload-status" style="display:none; padding: 0 4px;">
+      <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+      <div id="upload-msg" style="color: var(--text-dim); font-size:12px; margin-top:6px;"></div>
+    </div>
+
+    <h3 style="margin-top:16px;">Months</h3>
+    <div class="month-list" id="month-list">
+      <div class="loading">No data yet</div>
+    </div>
+  </aside>
+
+  <!-- main content -->
+  <main class="main" id="main">
+    <div class="empty" id="empty-state">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2d3147" stroke-width="1.5">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+        <line x1="8" y1="21" x2="16" y2="21"/>
+        <line x1="12" y1="17" x2="12" y2="21"/>
+      </svg>
+      <p>Upload a bank CSV to get started</p>
+    </div>
+
+    <!-- this section is hidden until we have data -->
+    <div id="dashboard" style="display:none; display:flex; flex-direction:column; gap:24px;">
+
+      <!-- summary cards -->
+      <div class="cards" id="cards"></div>
+
+      <!-- charts row -->
+      <div class="charts">
+        <div class="chart-box">
+          <h4>Spending by Category</h4>
+          <div id="chart-pie" style="height:280px;"></div>
+        </div>
+        <div class="chart-box">
+          <h4>Monthly Trend</h4>
+          <div id="chart-trend" style="height:280px;"></div>
+        </div>
+      </div>
+
+      <!-- subscriptions -->
+      <div class="subs-list">
+        <h4>Subscriptions Detected</h4>
+        <div id="subs-body"></div>
+      </div>
+
+      <!-- AI insights -->
+      <div class="insights-box">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+          <h4 style="margin:0;">AI Breakdown</h4>
+          <button class="btn btn-sm" id="insights-btn" onclick="loadInsights()">Generate</button>
+        </div>
+        <div id="insights-text"><span style="color: var(--text-dim); font-style:italic;">Click Generate to get a plain-English breakdown of this month.</span></div>
+      </div>
+
+      <!-- transactions table -->
+      <div class="txn-table-wrap">
+        <h4>Transactions</h4>
+        <div id="txn-body"></div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
